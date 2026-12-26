@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Coupon Data Dictionary — Olivia Wang"><meta name="theme-color" content="#193e31"><title>Coupon Data Dictionary — Olivia Wang</title><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="index.html"><span>OW</span>Olivia Wang</a><nav aria-label="Main navigation"><a href="index.html#research">Research</a><a href="index.html#engineering">Engineering</a><a href="index.html#about">About</a><a href="https://github.com/OliGoGoGo/marketplace-ai-lab">GitHub</a></nav></div></header><main id="main" class="prose"><p><a href="index.html#research">Back to research lab</a></p><h1>Coupon survey data dictionary</h1>
+<p>Official schema and credit: https://archive.ics.uci.edu/dataset/603/in+vehicle+coupon+recommendation · DOI 10.24432/C5GS4P · CC BY 4.0. Names below follow the downloaded file, including <code>passanger</code> spelling. All are survey/scenario attributes; Y is stated acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Interpretation</th>
+<th>Analysis handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>destination</td>
+<td>Driving destination category</td>
+<td>Descriptive group only</td>
+</tr>
+<tr>
+<td>passanger</td>
+<td>Passenger category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>weather</td>
+<td>Scenario weather</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>temperature</td>
+<td>Scenario temperature numeric code (30,55,80)</td>
+<td>No unit conversion assumed</td>
+</tr>
+<tr>
+<td>time</td>
+<td>Scenario time category</td>
+<td>Descriptive group only</td>
+</tr>
+<tr>
+<td>coupon</td>
+<td>Coupon venue/type category</td>
+<td>Sole baseline predictor</td>
+</tr>
+<tr>
+<td>expiration</td>
+<td>Validity duration (1d or 2h)</td>
+<td>Descriptive group only</td>
+</tr>
+<tr>
+<td>gender</td>
+<td>Survey demographic category</td>
+<td>No demographic targeting</td>
+</tr>
+<tr>
+<td>age</td>
+<td>Age bands/codes, including below21/50plus</td>
+<td>Retain as categories; no numeric age assumption</td>
+</tr>
+<tr>
+<td>maritalStatus</td>
+<td>Marital status category</td>
+<td>No demographic targeting</td>
+</tr>
+<tr>
+<td>has_children</td>
+<td>Binary children indicator</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>education</td>
+<td>Education category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>occupation</td>
+<td>Occupation category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>income</td>
+<td>Income band</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>car</td>
+<td>Free-form car category, largely missing</td>
+<td>Excluded from baseline</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>Monthly bar visit frequency category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>CoffeeHouse</td>
+<td>Monthly coffeehouse frequency category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>CarryAway</td>
+<td>Monthly take-away frequency category</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>RestaurantLessThan20</td>
+<td>Monthly lower-price restaurant frequency</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>Restaurant20To50</td>
+<td>Monthly mid-price restaurant frequency</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>toCoupon_GEQ5min</td>
+<td>At least 5-minute driving-distance indicator</td>
+<td>Constant in this file</td>
+</tr>
+<tr>
+<td>toCoupon_GEQ15min</td>
+<td>At least 15-minute indicator</td>
+<td>Descriptive group only</td>
+</tr>
+<tr>
+<td>toCoupon_GEQ25min</td>
+<td>At least 25-minute indicator</td>
+<td>Not used in baseline</td>
+</tr>
+<tr>
+<td>direction_same</td>
+<td>Venue in same direction as destination</td>
+<td>Complements direction_opp</td>
+</tr>
+<tr>
+<td>direction_opp</td>
+<td>Opposite direction indicator</td>
+<td>Redundant complementary flag</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>1 accepts / 0 declines in the survey</td>
+<td>Prediction target; not an observed purchase</td>
+</tr>
+</tbody>
+</table>
+<p>Missing tokens: empty string, nan, null, NA. No imputation. Full predictor profile is used only as a hashing/grouping key and is not exported. The dataset supplies no respondent ID or calendar timestamps suitable for person-level or chronological validation.</p></main><footer><div class="wrap footer-row"><div>© 2026 Olivia Wang · Independent research & engineering</div><div>Evidence before claims.</div></div></footer></body></html>
