@@ -1,0 +1,19 @@
+{
+  "n": 12610,
+  "selected_smoothing": 100,
+  "test_global_baseline": {
+    "n": 1858,
+    "acceptance_rate": 0.5721205597416577,
+    "brier": 0.24483462155129243,
+    "log_loss": 0.6827814099062309,
+    "roc_auc": 0.5
+  },
+  "test_coupon_baseline": {
+    "n": 1858,
+    "acceptance_rate": 0.5721205597416577,
+    "brier": 0.22836747201107868,
+    "log_loss": 0.648420207099625,
+    "roc_auc": 0.6390611595283314
+  },
+  "note": "Sensitivity analysis only; not a model selection criterion. Primary release preserves the source survey rows."
+}
