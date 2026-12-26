@@ -1,0 +1,11 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/603/in+vehicle+coupon+recommendation",
+  "doi": "10.24432/C5GS4P",
+  "license": "CC BY 4.0",
+  "archive_url": "https://archive.ics.uci.edu/static/public/603/in+vehicle+coupon+recommendation.zip",
+  "archive_sha256": "22fc6bf1a03e28908c3a3ceb2fe0c7cad073ceb541f5fca60dd37e3b0af9fc46",
+  "file": "in-vehicle-coupon-recommendation.csv",
+  "file_sha256": "d47897367f5a12a31dece0f4e42d7bd9da76d7016b568da511b50335d08dcb43",
+  "bytes": 2163456,
+  "verified_date": "2026-12-26"
+}
