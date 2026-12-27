@@ -4,3 +4,12 @@ data/raw/*
 __pycache__/
 .DS_Store
 .openai/
+
+# Per-project private research inputs and outputs (no automatic publication)
+/labs/*/data/
+/labs/*/artifacts/
+/labs/*/reports/
+.env
+.env.*
+!.env.example
+*.pyc
