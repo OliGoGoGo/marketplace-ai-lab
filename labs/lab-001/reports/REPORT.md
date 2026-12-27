@@ -65,12 +65,14 @@ For a future authorized campaign dataset, define impression-level eligibility be
 
 ### Reproduce and attribution
 
+Run from `labs/lab-001/` in this repository, or the root of the frozen website download:
+
 ```sh
 python3 src/coupon.py
 python3 -m unittest discover -s tests
 ```
 
-Only Python 3.9+ standard-library modules are used. `coupon/docs/source_manifest.json` records both archive and extracted-file SHA-256. The script fails on changed bytes. This analysis ran locally; the supplied notebook and workflow are cloud rerun paths, not completed cloud runs.
+Only Python 3.9+ standard-library modules are used. `docs/source_manifest.json` records both archive and extracted-file SHA-256. The script fails on changed bytes. This analysis ran locally; the supplied notebook and workflow are cloud rerun paths, not completed cloud runs.
 
 Dataset credit: **In-Vehicle Coupon Recommendation [Dataset]. (2017). UCI Machine Learning Repository. https://doi.org/10.24432/C5GS4P.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Derived processing: row-preserving aggregation, missingness audit, profile split and smoothed category baseline. Dataset authors and UCI do not endorse this project.
 

@@ -4,7 +4,7 @@ No causal uplift or observed redemption is estimated. Python standard library on
 import argparse,collections,csv,hashlib,io,json,math,pathlib,urllib.request,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def download():
-    m=json.loads((ROOT/'coupon/docs/source_manifest.json').read_text())
+    m=json.loads((ROOT/'docs/source_manifest.json').read_text())
     p=ROOT/'data/raw'/m['file']; p.parent.mkdir(exist_ok=True,parents=True)
     if not p.exists():
         payload=urllib.request.urlopen(m['archive_url'],timeout=90).read()
@@ -61,7 +61,7 @@ def main():
     conflicts=collections.defaultdict(set)
     for sig,r in zip(signatures,rows): conflicts[sig].add(r['Y'])
     result={'source':'UCI In-Vehicle Coupon Recommendation, DOI 10.24432/C5GS4P','scope':'Survey responses about hypothetical driving scenarios; not Meituan, transactions, or randomized no-coupon comparisons','n':len(rows),'predictor_count':len(rows[0])-1,'accepted':sum(int(r['Y']) for r in rows),'acceptance_rate':sum(int(r['Y']) for r in rows)/len(rows),'full_duplicate_rows':len(rows)-len({tuple(r.values()) for r in rows}),'predictor_profile_count':len(conflicts),'profiles_with_conflicting_labels':sum(len(v)>1 for v in conflicts.values()),'missing_by_column':{k:sum(r[k] in MISSING for r in rows) for k in rows[0]},'constant_predictors':[k for k in rows[0] if k!='Y' and len({r[k] for r in rows})==1],'direction_flags_complementary':all(int(r['direction_same'])+int(r['direction_opp'])==1 for r in rows),'groups':groups,'split_method':'SHA256 coupon-v1 + sorted all-predictor profile, first 8 hex digits mod 100; <70 train, <85 validation, else test. Same profile never spans partitions; no respondent IDs are provided.','split_rows':{k:len(v) for k,v in split.items()},'validation_candidates':candidates,'selected_smoothing':best,'train_coupon_probabilities':probs,'test_global_baseline':evaluate(split['test'],lambda r:base),'test_coupon_baseline':evaluate(split['test'],fn)}
-    out=ROOT/'coupon/reports'; out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'reports'; out.mkdir(parents=True,exist_ok=True)
     (out/'metrics.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     # Sensitivity check: exact duplicate removal and same held-out protocol.
     unique=list({tuple(r.items()):r for r in rows}.values())

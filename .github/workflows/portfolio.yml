@@ -1,4 +1,4 @@
-name: Publish portfolio
+name: Portfolio publishing
 on:
   workflow_dispatch:
 permissions:

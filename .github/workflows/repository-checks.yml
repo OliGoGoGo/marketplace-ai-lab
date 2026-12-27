@@ -1,23 +1,14 @@
-name: LAB-00 synthetic checks
+name: Repository checks
 on:
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'labs/lab-00/**'
-      - '.github/workflows/lab00.yml'
   push:
     branches: [main]
-    paths:
-      - 'labs/lab-00/**'
-      - '.github/workflows/lab00.yml'
 permissions:
   contents: read
 jobs:
-  synthetic-checks:
+  compatibility:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: labs/lab-00
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,4 +16,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s tests
+      - run: python -m unittest discover -s labs/lab-001/tests
+      - run: python tools/check_repository.py

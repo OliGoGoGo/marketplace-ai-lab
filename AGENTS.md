@@ -1,17 +1,18 @@
 # Engineering conventions
 
-- One monorepo, isolated research modules, one portfolio in `site/`.
-- LAB-001 paths (`src/coupon.py`, `coupon/`, `tests/`, `notebooks/`,
-  `data/raw/`) are compatibility paths. Preserve them until a separately reviewed migration.
-- New LAB-00 code belongs in `labs/lab-00/`; never import LAB-001 implementation.
-- Each lab owns dependencies, tests, data storage and cloud workflow. Do not share
-  credentials, raw-data caches or generated research artifacts between labs.
-- Research computation runs in authorized cloud environments. Local verification
+- One monorepo, parallel `labs/lab-00/` and `labs/lab-001/`, one portfolio in `site/`.
+- Each lab owns source, tests, dependencies, documentation, data paths and workflow.
+  Never import another lab's implementation or share credentials/raw-data caches.
+- Root `docs/` and `tools/` serve the repository. Approved research reports live in
+  their owning module. Restricted data and generated LAB-00 outputs stay outside Git.
+- Run research computation in authorized cloud environments. Local verification
   uses unit tests and synthetic fixtures; never fetch restricted Meituan records.
-- Never commit credentials, restricted raw/processed rows or unreviewed outputs.
-  `.gitignore` is an accident guard, not access control; review staged files.
-- Use short-lived branches and PRs. Do not deploy the website or merge automatically.
-- Run `python3 -m unittest discover -s tests`, LAB-00 synthetic tests, and
-  `python3 tools/check_repository.py` for changes affecting repository boundaries.
-- Preserve public URLs, notebook archive paths and completed research results.
-  Review publication permissions before adding any LAB-00 result to `site/`.
+- Never commit credentials, raw/processed records or unreviewed outputs. Review
+  staged files; ignore rules are not access control.
+- Use short-lived branches and PRs; do not deploy or merge automatically.
+- Run both module unittest suites and `python3 tools/check_repository.py`.
+- Preserve existing research metrics, source provenance and website URLs. The
+  published coupon ZIP is a frozen release with a legacy self-contained layout;
+  its paired Colab notebook must remain compatible. Do not rewrite it casually.
+- `labs/lab-00/src/legacy_eda.py` is historical, requires unavailable private inputs,
+  and is excluded from automatic execution and publication.
