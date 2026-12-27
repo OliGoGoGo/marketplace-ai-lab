@@ -52,3 +52,18 @@ MT-LIFT was prioritized, but access and license could not be established. Its is
 ## Licenses
 
 Original code: MIT (LICENSE). UCI-derived reports and aggregates: CC BY 4.0 with the attribution above. Changes: aggregated summaries, missingness audit, profile-based split and smoothed category baseline. No affiliation with UCI, the dataset authors or Meituan is implied.
+
+## Multi-project architecture
+
+This repository is evolving incrementally into a monorepo with one portfolio.
+LAB-001 keeps its current paths and reproduction commands.
+[LAB-00 supply–demand](labs/lab-00/README.md) is a separate synthetic-only scaffold
+with its own tests, dependencies and cloud workflow. Restricted research inputs
+belong in authorized private cloud storage, never in Git or website downloads.
+See [architecture and migration stages](docs/ARCHITECTURE.md) and
+[engineering conventions](AGENTS.md).
+
+```sh
+python3 -m unittest discover -s labs/lab-00/tests
+python3 tools/check_repository.py
+```
