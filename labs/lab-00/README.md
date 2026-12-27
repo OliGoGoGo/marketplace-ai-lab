@@ -3,7 +3,7 @@
 Status: isolated engineering scaffold; no Meituan data or research findings.
 
 This module owns its code, dependencies, tests and future private cloud execution.
-LAB-001 remains at its established root paths during this incremental migration.
+LAB-001 is its parallel sibling at `labs/lab-001/`. Each lab owns its paths.
 
 ## Smoke check (synthetic only)
 
@@ -31,5 +31,5 @@ reviewed aggregate results by copying approved files into the single `site/` tre
 A future real-data workflow must use its own protected environment and credentials,
 no PR-triggered secret access, no raw-data logs, and no blanket artifact uploads.
 
-`src/eda.py` is legacy supporting code with unavailable input manifests. It is not
+`src/legacy_eda.py` is legacy supporting code with unavailable input manifests. It is not
 LAB-00's entry point; adopting it requires a separate schema and provenance review.

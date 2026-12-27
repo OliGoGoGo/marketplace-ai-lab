@@ -1,4 +1,4 @@
-"""Deterministic EDA. Python standard library only. No raw identifiers in outputs."""
+"""Historical delivery EDA, not an enabled pipeline. Requires an authorized private manifest and cloud inputs."""
 import ast, collections, csv, hashlib, html, json, math, pathlib, statistics
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def quantile(xs, p):

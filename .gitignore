@@ -6,9 +6,11 @@ __pycache__/
 .openai/
 
 # Per-project private research inputs and outputs (no automatic publication)
-/labs/*/data/
+/labs/*/data/**
+!/labs/lab-001/data/raw/
+!/labs/lab-001/data/raw/.gitkeep
 /labs/*/artifacts/
-/labs/*/reports/
+/labs/lab-00/reports/
 .env
 .env.*
 !.env.example

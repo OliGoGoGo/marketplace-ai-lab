@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import subprocess
+import sys
+import tempfile
 from urllib.parse import unquote, urlsplit
 import zipfile
 
@@ -34,19 +36,20 @@ def main():
             if not path.exists():
                 raise ValueError(f'Broken site path: {page.name}: {link}')
             count += 1
-    required = ['src/coupon.py', 'tests/test_research.py',
-                'coupon/docs/source_manifest.json', 'coupon/reports/metrics.json',
-                'coupon/reports/dedup_sensitivity.json', 'notebooks/coupon-colab.ipynb',
-                '.github/workflows/research.yml', '.github/workflows/pages.yml',
-                '.github/workflows/lab00.yml']
+    required = ['labs/lab-001/src/coupon.py', 'labs/lab-001/tests/test_research.py',
+                'labs/lab-001/docs/source_manifest.json', 'labs/lab-001/reports/metrics.json',
+                'labs/lab-001/reports/dedup_sensitivity.json',
+                'labs/lab-001/notebooks/coupon-colab.ipynb',
+                '.github/workflows/lab-001.yml', '.github/workflows/portfolio.yml',
+                '.github/workflows/lab-00.yml', '.github/workflows/repository-checks.yml']
     for name in required:
         if not (ROOT / name).is_file():
             raise ValueError(f'Missing compatibility path: {name}')
-    metrics = json.loads((ROOT / 'coupon/reports/metrics.json').read_text())
+    metrics = json.loads((ROOT / 'labs/lab-001/reports/metrics.json').read_text())
     published = json.loads((SITE / 'downloads/coupon-metrics.json').read_text())
     if metrics != published:
         raise ValueError('Website metrics differ from research metrics')
-    notebook = json.loads((ROOT / 'notebooks/coupon-colab.ipynb').read_text())
+    notebook = json.loads((ROOT / 'labs/lab-001/notebooks/coupon-colab.ipynb').read_text())
     source = ''.join(''.join(cell['source']) for cell in notebook['cells'])
     if '/content/research/olivia-ai-lab' not in source:
         raise ValueError('Review notebook archive root before changing it')
@@ -57,12 +60,23 @@ def main():
                      'coupon/docs/source_manifest.json']:
             if 'olivia-ai-lab/' + path not in archive.namelist():
                 raise ValueError(f'Notebook archive lacks {path}')
+    with tempfile.TemporaryDirectory() as directory:
+        with zipfile.ZipFile(SITE / 'downloads/coupon-research.zip') as archive:
+            archive.extractall(directory)
+        release = Path(directory) / 'olivia-ai-lab'
+        subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'],
+                       cwd=release, check=True)
+        for name in ('metrics.json', 'dedup_sensitivity.json'):
+            if ((release / 'coupon/reports' / name).read_bytes() !=
+                    (ROOT / 'labs/lab-001/reports' / name).read_bytes()):
+                raise ValueError(f'Archive research result differs: {name}')
     forbidden = ('labs/lab-00/data/', 'labs/lab-00/reports/',
-                 'labs/lab-00/artifacts/')
+                 'labs/lab-00/artifacts/', 'labs/lab-001/data/')
     tracked = subprocess.check_output(
         ['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-    if any(path.startswith(forbidden) for path in tracked):
-        raise ValueError('LAB-00 private data/output directory is tracked')
+    if any(path.startswith(forbidden) and not path.endswith('/.gitkeep')
+           for path in tracked):
+        raise ValueError('Private data/output directory is tracked')
     print(f'Compatibility paths, {count} site links, metrics and notebook archive OK')
 
 

@@ -27,7 +27,7 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):eda.parse_list("['1']")
         with self.assertRaises((ValueError,SyntaxError)):eda.parse_list("__import__('os').getcwd()")
     def test_recorded_results_consistency(self):
-        m=json.loads((ROOT/'coupon/reports/metrics.json').read_text())
+        m=json.loads((ROOT/'reports/metrics.json').read_text())
         self.assertEqual(sum(m['split_rows'].values()),m['n'])
         self.assertEqual(sum(x['n'] for x in m['groups']['coupon']),m['n'])
         self.assertEqual(sum(x['accepted'] for x in m['groups']['coupon']),m['accepted'])
